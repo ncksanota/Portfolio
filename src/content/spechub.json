@@ -1,145 +1,192 @@
 {
   "title": "SpeCurate",
   "type": "Product design + design system",
-  "eyebrow": "Product design · AI-assisted prototyping · Design system",
-  "headline": "Keep every specification moving.",
+  "eyebrow": "Product design · AI-assisted prototyping",
+  "headline": "Eight lights. One specification.",
   "hero": [
-    "spechub-current-specifications.jpg"
+    "specurate-board.jpg"
   ],
   "heroLabels": [
-    "SpeCurate specification workspace with area navigation, product alternatives, and workflow status"
+    "Conference Room A with eight wall lights tagged LGT-001 and the Wall Sconce card showing 8 / 8."
   ],
-  "socialImage": "spechub-current-specifications.jpg",
+  "socialImage": "specurate-board.jpg",
   "fullWidthHero": true,
-  "heroPresentation": "desktop",
   "chapterNavigation": true,
   "problemLabel": "The design question",
-  "problem": "Design firms work in different ways, and specification work rarely follows a straight line. How could one workspace support those differences without forcing every team through the same sequence?",
-  "overview": "SpeCurate, formerly Spechub, is a new specification platform from Fohlio for architecture and design teams. I lead its product design, shaping a workspace that connects collections, presentations, submittals, requests for quotes, and client review.",
+  "problem": "One row in a product list can mean eight lights on a drawing. I put the placement count beside the required quantity so designers could spot a gap without recounting symbols.",
+  "overview": "I led research and interaction design for SpeCurate, formerly Spechub.",
   "role": [
-    "As SpeCurate’s sole product designer, I lead ideation, customer research, UX/UI, and the design system in collaboration with product and engineering. I also created the platform’s brand identity and now direct a graphic designer developing its marketing guidelines.",
-    "The screens in this study show an ongoing prototype with demo data, captured in October 2026. A beta covering much of this work is planned for fall 2026, with further releases planned for the following months. Production adoption and business outcomes have not yet been measured."
+    "I shared working HTML prototypes through GitHub so product and engineering could try the placement flow together."
   ],
   "contribution": "Sole product designer",
   "duration": "May 2026–present",
-  "status": "Prototype · Beta planned",
-  "collaborators": "Product and engineering teammates; graphic designer for marketing guidelines",
+  "status": "Working prototype",
+  "collaborators": "Product, engineering and a graphic designer for marketing guidelines",
   "sections": [
     {
-      "id": "product-context",
-      "chapterLabel": "Research",
-      "title": "Learn how firms actually work",
+      "id": "spec-board",
+      "chapterLabel": "Spec board",
+      "title": "How many lights are still missing?",
       "blocks": [
+        "I wanted designers to check a fixture and place it on the plan without retyping its details.",
         {
-          "heading": "Who I worked with"
+          "type": "image",
+          "src": "spechub-current-specifications.jpg",
+          "alt": "New York Flagship product schedule with the room navigator, product photos, references, approval status and finishes.",
+          "caption": "Select a floor in the Navigator, then open Spec board to see its rooms."
         },
-        "Research involved roughly 10–20 participants per feature, with the number varying across studies. I conducted interviews and guided prototype testing calls with interior designers, particularly senior designers and managers, design firm owners, and procurement professionals.",
         {
-          "heading": "What we explored"
+          "heading": "Keep the product attached to the drawing"
         },
-        "The sessions covered collections, presentations, submittals, requests for quotes (RFQs), and client review and proposals. We used these conversations and walkthroughs to examine whether the developing product aligned with customers’ everyday workflows.",
+        "Each tag opens the same specification. After checking the dimensions, the designer can place lights in one pass until they choose Stop tagging.",
         {
-          "heading": "The finding that shaped the product"
+          "heading": "What the prototype showed"
         },
-        "Firms organize their work differently, and their processes are not linear. A single prescribed sequence would not reflect how many customers work. This became a central design constraint: support different ways of working while keeping decisions and next steps understandable.",
-        "I synthesized insights across firms to guide decisions that would serve a range of customers. Interviews and testing led us to add steps, reorganize ideas, and surface information customers needed in their workflows. The selected decisions below show my approach to review and revision, vendor comparisons, and shared interface rules within that broader challenge."
+        "The Wall Sconce card goes from 1 / 8 to 8 / 8. At both counts the board says “Every item is on the plan.”",
+        "One tag is enough to count a product as present, even with seven lights missing. I’d test adding “7 left to place” beside 1 / 8 and ask designers, “What, if anything, is left to do in this room?”",
+        {
+          "type": "specEntry",
+          "label": "Try importing a product list",
+          "copy": "To avoid retyping an existing schedule, I designed the grid to recognize column names and flag invalid quantities. This local example uses the prototype’s header matching and quantity rules for three columns. Import the sample, change “six” to 6 and try Undo."
+        }
       ]
     },
     {
-      "id": "decision-loop",
-      "chapterLabel": "Handoffs",
-      "title": "Give a refusal somewhere to go",
+      "id": "prototype-to-implementation",
+      "chapterLabel": "Design system",
+      "title": "What should you see while a form loads?",
       "blocks": [
-        "A refusal needs a reason, an owner, and a path back to review. I created Respec Required to keep those details with the item instead of leaving the team to reconstruct the handoff.",
-        "The first version asked reviewers to choose between swapping, revising, keeping, or dropping an item. I replaced those four choices with one confirmation and moved the resolution into the designer’s workspace. This separates the review decision from the work needed to resolve it.",
+        "I designed the UI kit to show the shape of each screen while it loads. In Create project, you can read “Project code” and “Project name” before the fields are ready.",
         {
-          "type": "comparison",
-          "before": {
-            "src": "spechub-respec-four-option-before.jpg",
-            "alt": "Earlier respec modal with four choices for swap, revise, keep, or drop",
-            "label": "Earlier exploration",
-            "caption": "Four choices asked the reviewer to classify the resolution."
-          },
-          "after": {
-            "src": "spechub-respec-confirmation-after.jpg",
-            "alt": "Later respec confirmation modal with a single send action",
-            "label": "Simplified handoff",
-            "caption": "One action passes the item into a dedicated revision workflow."
-          }
+          "type": "kitExamples",
+          "views": [
+            {
+              "label": "UI kit · Create project",
+              "src": "specurate-loading-form.png",
+              "alt": "Create project loading state with real labels for project code, name, sector, work type and disciplines above gray fields, tiles and chips.",
+              "caption": "Tiles, fields and chips hold their places as the form loads."
+            },
+            {
+              "label": "UI kit · Card layout",
+              "src": "specurate-loading-cards.png",
+              "alt": "Two loading cards with short gray bars for headings and paired placeholders for labels and values.",
+              "caption": "Cards keep related details together while you wait."
+            }
+          ]
         },
-        "The current item sheet offers Replace and Mark ready. Marking an item ready starts a fresh approval request with the previous reviewers, carrying ownership back into the review loop.",
+        "Create project, Create prototype and the item side sheet share a 300 ms delay. If the content arrives sooner, the placeholders never flash on screen.",
+        "Engineering owned the app implementation. I used Devin for targeted refinements to the interface and design system."
+      ]
+    },
+    {
+      "id": "submittals",
+      "chapterLabel": "Submittals",
+      "title": "Who needs to act next?",
+      "blocks": [
+        "Vendors need to know which documents a fixture requires. Designers need to see which requests are ready for review.",
         {
-          "type": "image",
-          "src": "spechub-current-respec-detail.jpg",
-          "alt": "SpeCurate item side sheet opened from Respec Required, with Replace and Mark ready actions",
-          "caption": "Current prototype: revise the specification while keeping the respec queue in context."
-        }
+          "type": "perspectives",
+          "views": [
+            {
+              "label": "Vendor Portal",
+              "src": "specurate-portal.jpg",
+              "alt": "Vendor Portal showing the Globe Pendant Light with sample files in separate slots for the product sheet and FR certificate.",
+              "caption": "The vendor attaches each file to a requirement on the pendant, then chooses Request review."
+            },
+            {
+              "label": "Designer · Purchasing",
+              "src": "specurate-submittals.jpg",
+              "alt": "The designer’s Submittals board separates requests awaiting a vendor from those in Ball in your court. Lobby FF&E is awaiting the vendor.",
+              "caption": "The designer scans “Ball in your court” for work to review. “Awaiting vendor” keeps outstanding requests visible."
+            }
+          ]
+        },
+        "The prototype keeps these views separate. After Request review, Lobby FF&E showed “In review” in the portal and remained under “Awaiting vendor” in Purchasing."
       ]
     },
     {
       "id": "sourcing-and-recovery",
-      "chapterLabel": "Trade-offs",
-      "title": "Make the vendor decision comparable",
+      "chapterLabel": "Sourcing",
+      "title": "Compare quotes one item at a time",
       "blocks": [
-        "Price alone cannot settle a specification. Lead time, availability, documents, and proposed alternatives can change which quote makes sense.",
-        "I brought vendor responses into one item-by-item comparison, with the request details alongside it. Teams can compare the same criteria and choose a vendor for each item before accepting a quote.",
+        "The lowest quote for a rug is $5,800 with a 16-week lead time. Paying $150 more saves just one week. I wanted buyers to see that both options miss the six-week target.",
         {
           "type": "image",
           "src": "spechub-current-vendor-comparison.jpg",
-          "alt": "Vendor comparison with three supplier columns, pricing, lead times, availability, and alternatives",
-          "caption": "Shared criteria expose the trade-offs. Values shown are demo data."
+          "alt": "All fields view of the Bar Seating & Accessories request. Three vendors quote a rug and bar stool. Forma is selected for the rug and Hay Studio for the stool.",
+          "caption": "In All fields, red numbers show how many weeks each quote exceeds the target."
         },
-        "The matrix keeps more detail visible than a simple list. It prioritizes comparing a small set of supplier responses in context. RFQs were part of the customer interviews and guided testing; this view illustrates the design direction rather than a measured improvement in procurement performance."
+        "Buyers can start with one vendor or the lowest price per item, then adjust individual selections. Award shows the split across vendors before they commit."
       ]
     },
     {
-      "id": "shared-patterns",
-      "chapterLabel": "Design system",
-      "title": "Make the same rules travel across the product",
+      "id": "standards",
+      "chapterLabel": "Standards",
+      "title": "Keep the reviewer’s decision traceable",
       "blocks": [
-        "As the workflows grew, I developed shared foundations for tables, side sheets, forms, and feedback. A restrained purple accent, Geist typography, and semantic color roles establish the visual direction.",
-        "The system also defines behavior: where toolbar actions belong, when forms validate, and how a failed save preserves someone’s input. Documented rules, reusable components, and Storybook examples support adoption with engineering.",
+        "I put the source clause beside each specification so reviewers can check the suggested verdict. If they override it, the report keeps both verdicts side by side so teammates can see where judgment changed the decision."
+      ]
+    },
+    {
+      "id": "brand",
+      "chapterLabel": "Website",
+      "title": "Show the product through one item",
+      "blocks": [
+        "I created SpeCurate’s identity, marketing materials and first website. The live site offers separate paths for brands and owners, and for design and procurement firms.",
+        {
+          "type": "liveSite"
+        },
+        {
+          "heading": "V2 proposal · In progress"
+        },
+        "For the redesign, I wanted visitors to see the product before choosing a role. A question about an item code leads to the matching walnut slats and their quantity.",
         {
           "type": "image",
-          "src": "spechub-current-archive-impact.jpg",
-          "alt": "Prototype archive dialog naming the purchase order that prevents removal of an item",
-          "caption": "A related product decision: explain what an action affects. This archive check names the purchase order blocking removal."
-        },
-        "The prototype has begun adopting the palette and app framing; wider component adoption is ongoing. I created SpeCurate’s logo and brand identity from scratch, using industry research and GPT-assisted logo exploration to develop the platform’s visual direction. I now direct a graphic designer completing the marketing guidelines."
+          "src": "specurate-website-v2.jpg",
+          "alt": "Proposed SpeCurate website with a question about FN-02 above four product images. The walnut slats are highlighted and the answer gives 86 square metres.",
+          "caption": "Proposed v2 homepage. The purple outline links Lio’s answer to the material on the board."
+        }
       ]
     },
     {
       "id": "reflection",
-      "chapterLabel": "How I work",
-      "title": "Use AI to make the decisions tangible",
+      "chapterLabel": "Reflection",
+      "title": "What I learned from design teams",
       "blocks": [
-        "I use Codex, Claude Code, and Claude Design to build and revise functional prototypes. As new models become available, I explore how they can improve my workflow alongside developers. My contribution is the product logic, interaction structure, and design judgment that guide those prototypes.",
-        "The respec iteration is one example: AI-assisted implementation made the interaction concrete, while the decision to simplify the handoff remained mine. Working prototypes give customers and teammates behavior to explore alongside the screens.",
-        {
-          "heading": "From prototype to production"
-        },
-        "Engineering reviews the code-based prototypes and translates the intended behavior into production implementation. We collaborate on selected features to connect the design direction with technical requirements.",
-        {
-          "heading": "What this work establishes"
-        },
-        "Customer interviews and guided testing have shaped the platform’s direction. The prototype connects review and revision and establishes reusable interface rules, with a beta planned for fall 2026. The next stage is to learn from use in customers’ own workflows as the platform moves through its release phases.",
+        "I interviewed interior designers, especially senior designers and managers, along with firm owners and procurement professionals. Studies involved roughly 10–20 people per feature across interviews and guided tests.",
+        "Firms organized their work differently. That shaped my decision to let designers reuse spreadsheet rows and carry the same product references onto the plan.",
         {
           "type": "relatedWork",
           "slug": "fohlio",
           "eyebrow": "Related work · Existing platform",
-          "title": "Fohlio: modernizing an established platform",
-          "text": "Improving workflows while preserving familiar interactions."
+          "title": "Fohlio, an established platform",
+          "text": "How I updated navigation and product details while preserving familiar ways of working."
         }
       ]
     }
   ],
-  "tools": "Codex, Claude Code, Claude Design, Figma, and GitHub",
+  "tools": "Codex, Claude Code, Claude Design, Devin, Figma and GitHub",
   "displayTitle": "SpeCurate",
   "responsibilities": [
-    "Product ideation, UX, and UI direction",
-    "Customer interviews and usability testing",
-    "Functional AI-assisted prototypes",
-    "Design system and brand direction"
+    "Customer interviews and prototype testing",
+    "Product flows and working prototypes",
+    "Design system and brand identity"
   ],
-  "plannedLaunch": "Beta planned for fall 2026; phased releases to follow"
+  "walkthrough": {
+    "type": "recording",
+    "src": "specurate-board.mp4",
+    "poster": "specurate-board.jpg",
+    "duration": "21 sec",
+    "alt": "Place seven more wall lights in Conference Room A using one existing specification",
+    "caption": "Conference Room A · One specification, eight wall lights. December 2026 prototype with sample data.",
+    "steps": [
+      "The completed plan shows eight tags for one wall light specification. The phone preview focuses on placement. Open the full video to see the schedule and product details.",
+      "In Specifications, select the first floor. Switch to Spec board and open Conference Room A on the plan.",
+      "One wall light is tagged. Its card shows 1 / 8. Open the LGT-001 tag and choose View item specs to check the fixture.",
+      "Close the details and select Wall Sconce. Click seven positions around the room, then choose Stop tagging. All eight locations share the same reference."
+    ],
+    "mobilePoster": "specurate-placement.jpg",
+    "mobileSrc": "specurate-placement.mp4"
+  },
+  "intro": "SpeCurate helps architecture and design teams track which products go where and how many they need. As sole product designer, I built roughly 90% of the interactive prototype. I coded the design system from scratch and still maintain it."
 }

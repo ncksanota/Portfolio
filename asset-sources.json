@@ -411,97 +411,142 @@
   },
   {
     "file": "spechub-approvals-board.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 98157
   },
   {
     "file": "spechub-client-proposals.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 80935
   },
   {
     "file": "spechub-respec-four-option-before.jpg",
-    "source": "Private Spechub prototype, PR 153 snapshot aaf76d8; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 75198
   },
   {
     "file": "spechub-respec-confirmation-after.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 55157
   },
   {
     "file": "spechub-respec-dashboard.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 69600
   },
   {
     "file": "spechub-respec-item-detail.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 94459
   },
   {
     "file": "spechub-extraction-review.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 146118
   },
   {
     "file": "spechub-matched-products-review.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 136074
   },
   {
     "file": "spechub-populated-spec-board.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 117640
   },
   {
     "file": "spechub-spec-board-pin-detail.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 114975
   },
   {
     "file": "spechub-installation-presentation.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 53800
   },
   {
     "file": "spechub-collection-nested-references.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 119653
   },
   {
     "file": "spechub-version-restore.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 114511
   },
   {
     "file": "spechub-controlled-publishing.jpg",
-    "source": "Private Spechub prototype, reviewed snapshot 6c70538; captured locally by Nicolas Sanabria",
+    "source": "Spechub demo; captured locally by Nicolas Sanabria",
     "bytes": 84777
   },
   {
     "file": "spechub-current-archive-impact.jpg",
-    "source": "Private Spechub prototype snapshot 1116fc7cb6ac595e51d314248c5a92036cebeaaf; recaptured locally with demo data on October 12, 2026 during portfolio recovery, using the October 10 capture workflow.",
+    "source": "Spechub demo; recaptured locally with demo data on October 12, 2026 during portfolio recovery, using the October 10 capture workflow.",
     "bytes": 155637
   },
   {
     "file": "spechub-current-respec-detail.jpg",
-    "source": "Private Spechub prototype snapshot 1116fc7cb6ac595e51d314248c5a92036cebeaaf; recaptured locally with demo data on October 12, 2026 during portfolio recovery, using the October 10 capture workflow.",
+    "source": "Spechub demo; recaptured locally with demo data on October 12, 2026 during portfolio recovery, using the October 10 capture workflow.",
     "bytes": 131194
   },
   {
     "file": "spechub-current-spec-board.jpg",
-    "source": "Private Spechub prototype snapshot 1116fc7cb6ac595e51d314248c5a92036cebeaaf; recaptured locally with demo data on October 12, 2026 during portfolio recovery, using the October 10 capture workflow.",
-    "bytes": 179695
+    "source": "SpeCurate prototype. Captured December 12, 2026 in Chrome with the bundled runtime and demo data. Prototype view, Spec board tab, 1st Floor furniture plan, 1600 × 1000.",
+    "bytes": 220198
   },
   {
     "file": "spechub-current-specifications.jpg",
-    "source": "Private Spechub prototype snapshot 1116fc7cb6ac595e51d314248c5a92036cebeaaf; recaptured locally with demo data on October 12, 2026 during portfolio recovery, using the October 10 capture workflow.",
-    "bytes": 174418
+    "source": "SpeCurate prototype. Captured December 12, 2026 in Chrome with the bundled runtime and demo data. Prototype view, All items with Navigator pinned, 1654 × 1034.",
+    "bytes": 203505
   },
   {
     "file": "spechub-current-vendor-comparison.jpg",
-    "source": "Private Spechub prototype snapshot 1116fc7cb6ac595e51d314248c5a92036cebeaaf; recaptured locally with demo data on October 12, 2026 during portfolio recovery, using the October 10 capture workflow.",
-    "bytes": 162997
+    "source": "SpeCurate prototype. Captured December 12, 2026 in Chrome with the bundled runtime and demo data. Prototype view, All fields view, 1600 × 1000.",
+    "bytes": 145886
+  },
+  {
+    "file": "specurate-website-v2.jpg",
+    "source": "Proposed v2 homepage. Local Chrome render of the proposed design, v2/index.html, 1440 × 1450, reduced motion. Live v1 at https://www.specurate.com/.",
+    "bytes": 269428
+  },
+  {
+    "file": "specurate-board.mp4",
+    "source": "SpeCurate prototype. Chrome, December 12, 2026, demo data. Specifications to Spec board, Conference Room A, LGT-001. Pointer highlight. Completed room shown first. 1360 × 850.",
+    "bytes": 1164453
+  },
+  {
+    "file": "specurate-board.jpg",
+    "source": "SpeCurate prototype. Chrome, December 12, 2026, demo data. First frame of the board recording with 8/8 lights placed.",
+    "bytes": 98585
+  },
+  {
+    "file": "specurate-placement.mp4",
+    "source": "SpeCurate prototype. Chrome, December 12, 2026, demo data. Phone edit of the board recording. Room and synchronized quantity card cropped and stacked from the same frames. 600 × 758.",
+    "bytes": 145160
+  },
+  {
+    "file": "specurate-placement.jpg",
+    "source": "SpeCurate prototype. Chrome, December 12, 2026, demo data. Opening frame of the phone edit.",
+    "bytes": 44070
+  },
+  {
+    "file": "specurate-portal.jpg",
+    "source": "SpeCurate prototype. Chrome, December 12, 2026. Vendor Portal via workspace menu > Portal > Requests > Submittals > Lobby FF&E > Continue response. Sample PDFs attached to Globe Pendant Light. 1500 × 1120. Original capture, framed with CSS. Request SUB-2026-005 has independent prototype state on each surface.",
+    "bytes": 143716
+  },
+  {
+    "file": "specurate-submittals.jpg",
+    "source": "SpeCurate prototype. Chrome, December 12, 2026. Projects > New York Flagship > Purchasing > Submittals. Separate designer board after returning from the portal. 1500 × 960. Original capture, framed with CSS. Request SUB-2026-005 has independent prototype state on each surface.",
+    "bytes": 187811
+  },
+  {
+    "file": "specurate-loading-form.png",
+    "source": "SpeCurate UI kit, December 12, 2026. SideSheetLoadingForm with FormInItsOwnShape story rows. Isolated React render of the kit component with kit styles and Geist, Chrome at 2x. Component example only.",
+    "bytes": 33399
+  },
+  {
+    "file": "specurate-loading-cards.png",
+    "source": "SpeCurate UI kit, December 12, 2026. Default SideSheet LoadingBody with SideSheetCardLoadingRows. Isolated React render of the kit component with kit styles and Geist, Chrome at 2x. Component example only.",
+    "bytes": 9293
   }
 ]

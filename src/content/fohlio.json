@@ -205,13 +205,13 @@
     {
       "title": "What carries forward",
       "blocks": [
-        "Modernizing Fohlio taught me to introduce change without discarding what teams already know. Navigation, product detail views, and table behavior need to work as a connected system. I bring that perspective into SpeCurate, where review and revision can be designed together from the start.",
+        "Modernizing Fohlio taught me to introduce change without discarding what teams already know. Navigation, product detail views, and table behavior need to work as a connected system. In SpeCurate, I kept the floor plan in view while a designer checks a fixture’s specifications.",
         {
           "type": "relatedWork",
           "slug": "spechub",
           "eyebrow": "Next chapter · New platform",
-          "title": "SpeCurate: designing a new platform",
-          "text": "Follow the work on review, revision, vendor comparison, and reusable interface rules."
+          "title": "SpeCurate, from schedule to floor plan",
+          "text": "See how one specification connects eight wall lights on a floor plan."
         }
       ]
     }
