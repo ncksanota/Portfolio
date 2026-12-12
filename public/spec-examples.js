@@ -135,11 +135,10 @@
 document.querySelectorAll('.spec-recording').forEach(player => {
   const video = player.querySelector('video');
   const button = player.querySelector('.spec-play');
-  // Pick one edit on load to keep playback continuous through rotation.
+  // Let the browser select the source before the autoplay observer runs.
   if (matchMedia('(max-width: 640px)').matches) {
     player.classList.add('spec-closeup');
     video.poster = video.dataset.still;
-    video.src = video.dataset.closeup;
   }
   const syncButton = () => {
     const action = video.paused ? (video.currentTime ? 'Resume' : 'Play') : 'Pause';

@@ -11,7 +11,8 @@ const blocks = values => (values||[]).map(b=>{
  if(b.type==='perspectives'||b.type==='kitExamples')return `<div class="comparison ${b.type==='kitExamples'?'kit-examples':'spec-perspectives'}" role="group" aria-label="${b.type==='kitExamples'?'UI kit examples of loading forms and cards':'Separate prototype views of submittals'}" >${b.views.map(view=>`<div><p class="eyebrow">${esc(view.label)}</p>${richImage(view)}</div>`).join('')}</div>`;
  if(b.type==='recording')return `<figure class="case-media spec-recording">
    <div class="case-hero-stage case-hero-stage--wide case-hero-stage--desktop" style="--stage:#dce1ea;view-transition-name:project-spechub">
-     ${desktopMockup(`<video id="spec-board-film" data-closeup="../assets/${esc(b.mobileSrc)}" data-still="../assets/${esc(b.mobilePoster)}" controls muted loop data-auto-preview playsinline preload="none" poster="../assets/${esc(b.poster)}" aria-label="${esc(b.alt)}" aria-describedby="desc-${esc(b.src)}">
+     ${desktopMockup(`<video id="spec-board-film" data-still="../assets/${esc(b.mobilePoster)}" controls muted loop data-auto-preview playsinline preload="none" poster="../assets/${esc(b.poster)}" aria-label="${esc(b.alt)}" aria-describedby="desc-${esc(b.src)}">
+       <source media="(max-width: 640px)" src="../assets/${esc(b.mobileSrc)}" type="video/mp4">
        <source src="../assets/${esc(b.src)}" type="video/mp4">
        <a href="../assets/${esc(b.src)}">Open the recording</a>
      </video>`)}

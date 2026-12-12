@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir,cp,rm} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -14,7 +15,24 @@ const projects=JSON.parse(await readFile(path.join(root,'src/projects.json'),'ut
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 await cp(path.join(root,'public'),out,{recursive:true});
-async function page(file,options){await mkdir(path.dirname(path.join(out,file)),{recursive:true});await writeFile(path.join(out,file),await stabilizeImages(shell({...options,siteURL}),root));}
+// Keep the original URLs available for previously cached pages. New HTML
+// references the exact CSS and JS bytes it was built with, even on repeat visits.
+const versionedAssets = new Map();
+for (const file of ['fonts.css','styles/tokens.css','styles/primitives.css','style.css','site.js','spec-examples.js']) {
+  const bytes = await readFile(path.join(out, file));
+  const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  const versioned = file.replace(/\.(css|js)$/, '.' + hash + '.$1');
+  await writeFile(path.join(out, versioned), bytes);
+  versionedAssets.set(file, versioned);
+}
+async function page(file, options) {
+  await mkdir(path.dirname(path.join(out, file)), {recursive:true});
+  let html = shell({...options, siteURL});
+  for (const [name, versioned] of versionedAssets) {
+    html = html.replaceAll('/' + name + '"', '/' + versioned + '"');
+  }
+  await writeFile(path.join(out, file), await stabilizeImages(html, root));
+}
 await page('index.html',{title:'Product Designer',description:'Nicolas Sanabria is a product designer in New York, turning complex workflows into clear, useful experiences. Explore selected work.',body:home(projects)});
 await page('About/index.html',{title:'About',description:'Meet Nicolas Sanabria, a Colombian product designer based in New York.',body:about(),base:'../',pathname:'About/'});
 for(const [i,project] of projects.entries()){
