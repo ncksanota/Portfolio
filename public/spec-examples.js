@@ -47,8 +47,18 @@
         div{padding:16px}
         button,input,textarea{color:inherit;font:inherit;font-size:16px;border:1px solid #bdb9ca;border-radius:6px;padding:8px;background:white}
         textarea,input{display:block;width:100%;min-width:0}
-        textarea{margin-top:8px;white-space:pre;tab-size:8;overflow:auto;resize:vertical;line-height:1.6;font-family:monospace}
+        textarea{margin-top:8px;white-space:pre;tab-size:9;overflow:auto;resize:vertical;line-height:1.6;font-family:monospace}
         button{cursor:pointer;font-size:14px;font-weight:600;padding:10px 12px}
+        @media(max-width:480px){
+          div{padding:12px}
+          textarea{font-size:14px;padding:6px}
+        }
+        @media(max-width:360px){
+          textarea{font-size:13px;letter-spacing:-.25px}
+          header,footer{padding:9px 10px;gap:6px;font-size:13px}
+          button{font-size:13px;padding:9px 8px}
+          footer span{flex-basis:108px}
+        }
         button:hover{border-color:#6845b5}
         footer button{background:#6243b2;color:#fff;border-color:#6243b2}
         footer button:hover{background:#49298e}
@@ -72,7 +82,7 @@
       const table = find('table'), area = find('textarea'), action = find('#action');
       const status = find('[role=status]');
       function source(reset) {
-        if (reset) area.value = 'Vendor\tCount\tProduct\nFlos\t8 pcs\tPendant\nKnoll\tsix\tChair';
+        if (reset) area.value = 'Vendor\tCount\tProduct\nArtemide\t8\tWall Sconce\nKnoll\tsix\tChair';
         find('label').hidden = false;
         table.hidden = true;
         find('tbody').replaceChildren();
@@ -131,27 +141,79 @@
   customElements.define('spec-entry',EntryGrid);
 })();
 
-// The site's auto-preview observer handles visibility and motion preferences.
-document.querySelectorAll('.spec-recording').forEach(player => {
-  const video = player.querySelector('video');
-  const button = player.querySelector('.spec-play');
-  // Let the browser select the source before the autoplay observer runs.
-  if (matchMedia('(max-width: 640px)').matches) {
-    player.classList.add('spec-closeup');
-    video.poster = video.dataset.still;
+// Play the real tag menu interaction only while its chapter is active.
+document.querySelectorAll('.walk').forEach(walk => {
+  const steps = [...walk.querySelectorAll('.walk-step')];
+  const frames = [...walk.querySelectorAll('.walk-stick [data-frame]')];
+  const sticky = walk.querySelector('.walk-stick');
+  const full = sticky.querySelector('[data-full]');
+  const clip = sticky.querySelector('.tag-film');
+  const toggle = sticky.querySelector('[data-toggle]');
+  let queued = false, current, lastFocus, pausedByReader = false;
+  function play() {
+    clip.muted = true;
+    clip.play().catch(syncLabel);
   }
-  const syncButton = () => {
-    const action = video.paused ? (video.currentTime ? 'Resume' : 'Play') : 'Pause';
-    button.textContent = action;
-    button.setAttribute('aria-label', action + ' Spec board video');
-  };
-  video.controls = false;
-  button.hidden = false;
-  syncButton();
-  video.addEventListener('play', syncButton);
-  video.addEventListener('pause', syncButton);
-  button.addEventListener('click', () => {
-    if (!video.paused) video.pause();
-    else video.play().catch(() => { video.controls = true; });
+  function syncLabel() {
+    toggle.textContent = clip.paused ? 'Play' : 'Pause';
+  }
+  function syncPlayback() {
+    if (current !== 1 || document.hidden || document.body.dataset.motion === 'reduce' || pausedByReader) clip.pause();
+    else play();
+  }
+  clip.addEventListener('play',syncLabel);
+  clip.addEventListener('pause',syncLabel);
+  toggle.addEventListener('click',()=>{
+    pausedByReader = !clip.paused;
+    if (pausedByReader) clip.pause();
+    else play();
   });
+  sticky.querySelector('[data-replay]').addEventListener('click',()=>{
+    pausedByReader = false;
+    clip.currentTime = 0;
+    play();
+  });
+  new MutationObserver(syncPlayback).observe(document.body,{attributes:true,attributeFilter:['data-motion']});
+  document.addEventListener('visibilitychange',syncPlayback);
+  addEventListener('pageshow',syncPlayback);
+  function update() {
+    queued = false;
+    const top = parseFloat(getComputedStyle(sticky).top);
+    const mobile = matchMedia('(max-width:800px)').matches;
+    const focus = mobile ? top + sticky.offsetHeight + Math.min(124, (innerHeight-top-sticky.offsetHeight)*.38) : top + sticky.offsetHeight/2;
+    const boxes = steps.map(step=>step.getBoundingClientRect());
+    const intoList = (top + (mobile ? sticky.offsetHeight : 0) - boxes[0].top);
+    const t = Math.max(0,Math.min(1,(intoList-10)/(mobile ? 115 : 205)));
+    if (t!==lastFocus) {
+      sticky.style.setProperty('--row-focus', t*t*(3-2*t));
+      lastFocus = t;
+    }
+    const scene = Math.max(0,boxes.filter(box=>box.top<=focus).length-1);
+    const offset = top + (mobile ? sticky.offsetHeight : 0) - boxes[2].top;
+    const end = offset >= (mobile ? 150 : 195);
+    const index = scene===2 && end ? 3 : scene;
+    const phase = end ? 'complete' : offset>=30 ? 'gap' : 'initial';
+    if (walk.dataset.phase!==phase) walk.dataset.phase = phase;
+    if (current!==index) walk.dataset.scene = scene;
+    if (current === index) return;
+    current = index;
+    frames.forEach((frame,i)=>{
+      frame.inert = i!==index;
+      frame.setAttribute('aria-hidden',String(i!==index));
+    });
+    syncPlayback();
+    if (index!==1 && !pausedByReader && clip.readyState) clip.currentTime = 0;
+    const key = frames[index].dataset.frame;
+    sticky.querySelector('[data-plan]').hidden = index!==1;
+    full.textContent = index===1 ? 'Sheet ↗' : 'Full screen ↗';
+    full.setAttribute('href','../assets/board-tour/screen-'+key+'.webp');
+    sticky.querySelector('[data-detail]').textContent = ['All items','LGT-001','Spec board','Spec board'][index];
+  }
+  function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}
+  walk.dataset.ready='true';
+  update();
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  addEventListener('pageshow',schedule);
+  document.fonts.ready.then(schedule);
 });

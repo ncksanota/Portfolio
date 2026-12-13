@@ -1,22 +1,22 @@
 {
   "title": "SpeCurate",
   "type": "Product design + design system",
-  "eyebrow": "Product design · AI-assisted prototyping",
-  "headline": "Eight lights. One specification.",
+  "eyebrow": "Product design · May 2026–present",
+  "headline": "One product, many locations.",
   "hero": [
-    "specurate-board.jpg"
+    "spechub-current-specifications.jpg"
   ],
   "heroLabels": [
-    "Conference Room A with eight wall lights tagged LGT-001 and the Wall Sconce card showing 8 / 8."
+    "SpeCurate’s Specifications workspace for New York Flagship, with the room navigator and the full product schedule."
   ],
   "socialImage": "specurate-board.jpg",
   "fullWidthHero": true,
   "chapterNavigation": true,
   "problemLabel": "The design question",
-  "problem": "One row in a product list can mean eight lights on a drawing. I put the placement count beside the required quantity so designers could spot a gap without recounting symbols.",
-  "overview": "I led research and interaction design for SpeCurate, formerly Spechub.",
+  "problem": "I wanted designers to see what belongs in a room and how many are missing without reconciling a spreadsheet and a drawing by hand.",
+  "overview": "I was the sole product designer and built roughly 90% of the interactive prototype. I coded the design system from scratch and still maintain it.",
   "role": [
-    "I shared working HTML prototypes through GitHub so product and engineering could try the placement flow together."
+    "I worked with product and engineering to shape how SpeCurate organizes and reuses product data across workflows, from the product list to the floor plan. I built working HTML prototypes with AI assistance and shared them on GitHub. Engineering implemented the app, and I used Devin to bring specific interface details in line with our design system."
   ],
   "contribution": "Sole product designer",
   "duration": "May 2026–present",
@@ -24,144 +24,139 @@
   "collaborators": "Product, engineering and a graphic designer for marketing guidelines",
   "sections": [
     {
-      "id": "spec-board",
-      "chapterLabel": "Spec board",
-      "title": "How many lights are still missing?",
-      "blocks": [
-        "I wanted designers to check a fixture and place it on the plan without retyping its details.",
-        {
-          "type": "image",
-          "src": "spechub-current-specifications.jpg",
-          "alt": "New York Flagship product schedule with the room navigator, product photos, references, approval status and finishes.",
-          "caption": "Select a floor in the Navigator, then open Spec board to see its rooms."
-        },
-        {
-          "heading": "Keep the product attached to the drawing"
-        },
-        "Each tag opens the same specification. After checking the dimensions, the designer can place lights in one pass until they choose Stop tagging.",
-        {
-          "heading": "What the prototype showed"
-        },
-        "The Wall Sconce card goes from 1 / 8 to 8 / 8. At both counts the board says “Every item is on the plan.”",
-        "One tag is enough to count a product as present, even with seven lights missing. I’d test adding “7 left to place” beside 1 / 8 and ask designers, “What, if anything, is left to do in this room?”",
-        {
-          "type": "specEntry",
-          "label": "Try importing a product list",
-          "copy": "To avoid retyping an existing schedule, I designed the grid to recognize column names and flag invalid quantities. This local example uses the prototype’s header matching and quantity rules for three columns. Import the sample, change “six” to 6 and try Undo."
-        }
-      ]
-    },
-    {
       "id": "prototype-to-implementation",
       "chapterLabel": "Design system",
-      "title": "What should you see while a form loads?",
+      "title": "One loading rule for three screens.",
       "blocks": [
-        "I designed the UI kit to show the shape of each screen while it loads. In Create project, you can read “Project code” and “Project name” before the fields are ready.",
+        "I built a 300 ms delay into the design system. Fast forms open without a flash of placeholders. Slower ones show the field labels while the data loads.",
         {
           "type": "kitExamples",
           "views": [
             {
-              "label": "UI kit · Create project",
+              "label": "Form · Create project",
               "src": "specurate-loading-form.png",
               "alt": "Create project loading state with real labels for project code, name, sector, work type and disciplines above gray fields, tiles and chips.",
-              "caption": "Tiles, fields and chips hold their places as the form loads."
+              "caption": "Labels stay visible as the fields load."
             },
             {
-              "label": "UI kit · Card layout",
+              "label": "Cards · UI kit",
               "src": "specurate-loading-cards.png",
               "alt": "Two loading cards with short gray bars for headings and paired placeholders for labels and values.",
-              "caption": "Cards keep related details together while you wait."
+              "caption": "Cards reserve space for incoming details."
             }
           ]
         },
-        "Create project, Create prototype and the item side sheet share a 300 ms delay. If the content arrives sooner, the placeholders never flash on screen.",
-        "Engineering owned the app implementation. I used Devin for targeted refinements to the interface and design system."
+        "Engineering reused the same rule in Create project, Create prototype and the product details panel.",
+        {
+          "heading": "Keep keyboard focus visible"
+        },
+        "All three controls are selected in purple. Only the switch has keyboard focus, shown in blue. I coded one focus rule that adapts to both themes.",
+        {
+          "type": "focusSpecimen"
+        }
       ]
     },
     {
       "id": "submittals",
-      "chapterLabel": "Submittals",
+      "chapterLabel": "Collaboration",
       "title": "Who needs to act next?",
       "blocks": [
-        "Vendors need to know which documents a fixture requires. Designers need to see which requests are ready for review.",
+        "Vendors submit documents for approval on the lobby’s furniture, fixtures and equipment (FF&E). I grouped these submittals by product for vendors and by next action for designers.",
         {
           "type": "perspectives",
           "views": [
             {
               "label": "Vendor Portal",
-              "src": "specurate-portal.jpg",
-              "alt": "Vendor Portal showing the Globe Pendant Light with sample files in separate slots for the product sheet and FR certificate.",
-              "caption": "The vendor attaches each file to a requirement on the pendant, then chooses Request review."
+              "src": "lobby-documents.jpg",
+              "alt": "Lobby FF&E in the Vendor Portal. The Globe Pendant Light has a sample cut sheet and fire certificate in separate document slots.",
+              "caption": "The pendant needs a product sheet and fire certificate.",
+              "full": "specurate-portal.jpg"
             },
             {
-              "label": "Designer · Purchasing",
-              "src": "specurate-submittals.jpg",
-              "alt": "The designer’s Submittals board separates requests awaiting a vendor from those in Ball in your court. Lobby FF&E is awaiting the vendor.",
-              "caption": "The designer scans “Ball in your court” for work to review. “Awaiting vendor” keeps outstanding requests visible."
+              "label": "Purchasing · Submittals",
+              "src": "lobby-awaiting.jpg",
+              "alt": "The designer’s Awaiting vendor column. The top card is Lobby FF&E, request SUB-2026-005, with six requirements.",
+              "caption": "The designer can see who owes a response.",
+              "full": "specurate-submittals.jpg"
             }
           ]
         },
-        "The prototype keeps these views separate. After Request review, Lobby FF&E showed “In review” in the portal and remained under “Awaiting vendor” in Purchasing."
+        "Separate prototype views. Requesting review updated only the Vendor Portal."
       ]
     },
     {
       "id": "sourcing-and-recovery",
       "chapterLabel": "Sourcing",
-      "title": "Compare quotes one item at a time",
+      "title": "Would another $150 buy enough time?",
       "blocks": [
-        "The lowest quote for a rug is $5,800 with a 16-week lead time. Paying $150 more saves just one week. I wanted buyers to see that both options miss the six-week target.",
+        "The rug is due in six weeks. I paired each price with its delivery time.",
+        {
+          "type": "quoteSummary",
+          "offers": [
+            [
+              "Forma",
+              "$5,800",
+              "16 weeks"
+            ],
+            [
+              "Roche Bobois",
+              "$5,950",
+              "15 weeks"
+            ],
+            [
+              "Hay Studio",
+              "$6,050",
+              "15 weeks"
+            ]
+          ]
+        },
         {
           "type": "image",
-          "src": "spechub-current-vendor-comparison.jpg",
-          "alt": "All fields view of the Bar Seating & Accessories request. Three vendors quote a rug and bar stool. Forma is selected for the rug and Hay Studio for the stool.",
-          "caption": "In All fields, red numbers show how many weeks each quote exceeds the target."
-        },
-        "Buyers can start with one vendor or the lowest price per item, then adjust individual selections. Award shows the split across vendors before they commit."
+          "src": "specurate-quote-table.jpg",
+          "alt": "All three quotes for the Handknotted Area Rug exceed six weeks. Forma is selected at $5,800 with a 16-week lead time.",
+          "caption": "Another $150 saves one week. Even the fastest offer is nine weeks late, so the buyer needs another option.",
+          "full": "spechub-current-vendor-comparison.jpg"
+        }
       ]
     },
     {
       "id": "standards",
       "chapterLabel": "Standards",
-      "title": "Keep the reviewer’s decision traceable",
+      "title": "When two AI checks disagree, who decides?",
       "blocks": [
-        "I put the source clause beside each specification so reviewers can check the suggested verdict. If they override it, the report keeps both verdicts side by side so teammates can see where judgment changed the decision."
+        "In this example, the wall light’s product record has no coating test report. Did the light fail, or is the evidence missing?",
+        "I designed the review so people could compare both AI checks and make their own call. Choosing “Missing info” tells the team to request the report without marking the light as failed.",
+        {
+          "type": "image",
+          "src": "standard-decision.png",
+          "alt": "One AI check says Missing info and the other says Unclear. The reviewer selects Missing info.",
+          "caption": "The prototype keeps both AI suggestions alongside the reviewer’s decision."
+        }
       ]
     },
     {
       "id": "brand",
       "chapterLabel": "Website",
-      "title": "Show the product through one item",
+      "title": "Explain the product through one question.",
       "blocks": [
-        "I created SpeCurate’s identity, marketing materials and first website. The live site offers separate paths for brands and owners, and for design and procurement firms.",
+        "I also created SpeCurate’s identity, marketing materials and first website. My proposed redesign opens with a designer’s question about a product code.",
         {
           "type": "liveSite"
         },
         {
-          "heading": "V2 proposal · In progress"
-        },
-        "For the redesign, I wanted visitors to see the product before choosing a role. A question about an item code leads to the matching walnut slats and their quantity.",
-        {
           "type": "image",
           "src": "specurate-website-v2.jpg",
           "alt": "Proposed SpeCurate website with a question about FN-02 above four product images. The walnut slats are highlighted and the answer gives 86 square metres.",
-          "caption": "Proposed v2 homepage. The purple outline links Lio’s answer to the material on the board."
+          "caption": "Proposed v2 · In progress. “What is ref FN-02?” points to 86 m² of walnut slats."
         }
       ]
     },
     {
       "id": "reflection",
       "chapterLabel": "Reflection",
-      "title": "What I learned from design teams",
+      "title": "What does a status promise?",
       "blocks": [
-        "I interviewed interior designers, especially senior designers and managers, along with firm owners and procurement professionals. Studies involved roughly 10–20 people per feature across interviews and guided tests.",
-        "Firms organized their work differently. That shaped my decision to let designers reuse spreadsheet rows and carry the same product references onto the plan.",
-        {
-          "type": "relatedWork",
-          "slug": "fohlio",
-          "eyebrow": "Related work · Existing platform",
-          "title": "Fohlio, an established platform",
-          "text": "How I updated navigation and product details while preserving familiar ways of working."
-        }
+        "Building the prototype exposed a gap between what the system could count and what a designer needed to know. Before handing off a drawing, the question is whether every light has a place."
       ]
     }
   ],
@@ -172,21 +167,32 @@
     "Product flows and working prototypes",
     "Design system and brand identity"
   ],
-  "walkthrough": {
-    "type": "recording",
-    "src": "specurate-board.mp4",
-    "poster": "specurate-board.jpg",
-    "duration": "21 sec",
-    "alt": "Place seven more wall lights in Conference Room A using one existing specification",
-    "caption": "Conference Room A · One specification, eight wall lights. December 2026 prototype with sample data.",
-    "steps": [
-      "The completed plan shows eight tags for one wall light specification. The phone preview focuses on placement. Open the full video to see the schedule and product details.",
-      "In Specifications, select the first floor. Switch to Spec board and open Conference Room A on the plan.",
-      "One wall light is tagged. Its card shows 1 / 8. Open the LGT-001 tag and choose View item specs to check the fixture.",
-      "Close the details and select Wall Sconce. Click seven positions around the room, then choose Stop tagging. All eight locations share the same reference."
-    ],
-    "mobilePoster": "specurate-placement.jpg",
-    "mobileSrc": "specurate-placement.mp4"
-  },
-  "intro": "SpeCurate helps architecture and design teams track which products go where and how many they need. As sole product designer, I built roughly 90% of the interactive prototype. I coded the design system from scratch and still maintain it."
+  "intro": "SpeCurate helps architecture and interior design teams choose products for a building, place them on floor plans, coordinate with vendors and compare quotes.",
+  "walk": [
+    {
+      "label": "Spec board · Product list",
+      "heading": "Eight lights, one row.",
+      "text": "Conference Room A needs eight identical wall lights. On Spec board, designers enter the model and finish once. All eight tags on the floor plan point to the same product record, one tag per location."
+    },
+    {
+      "label": "Linked specifications",
+      "heading": "From the plan to the product.",
+      "text": "Choosing “View item specs” from a tag opens a panel on the right. The matching LGT-001 code lets designers check the wall light without leaving the plan."
+    },
+    {
+      "label": "Placement count",
+      "heading": "Is the room complete?",
+      "text": "One tag triggers “Every item is on the plan.” That counts product types. I put the number of placements beside the light.",
+      "reveal": "1 of 8 placed. Seven are missing.",
+      "result": "8 of 8 placed. The room matches the list.",
+      "validation": "I’d test “7 left to place” beside 1 / 8. Would designers spot the gap before handoff?"
+    }
+  ],
+  "heroPresentation": "desktop",
+  "research": "I interviewed designers, firm owners and purchasing teams about proposals and quotes. Firms took the same steps in different orders. I wanted teams with a spreadsheet to start there and keep their own product codes.",
+  "importExample": {
+    "type": "specEntry",
+    "label": "Try the spreadsheet import",
+    "copy": "This sample uses the prototype’s import rules. Import the rows and see how “Count” maps to “Qty.” Correct “six” to 6, then try Undo."
+  }
 }
