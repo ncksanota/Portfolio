@@ -1,6 +1,6 @@
 [
   {
-    "slug": "spechub",
+    "slug": "specurate",
     "title": "SpeCurate",
     "type": "Product design + design system",
     "description": "See how eight wall lights share one specification in SpeCurate’s Spec board prototype. Compare the Vendor Portal with the designer’s Submittals board and see how I shared working prototypes with engineering.",
@@ -21,7 +21,7 @@
     "featured": true,
     "earlier": true,
     "relatedSlugs": [
-      "spechub"
+      "specurate"
     ],
     "nextSlug": "WAO-Shop"
   },
@@ -62,7 +62,7 @@
     "cover": "OArZBUcY2XngDx59jgo9ewwnCE.png",
     "featured": false,
     "earlier": true,
-    "nextSlug": "spechub"
+    "nextSlug": "specurate"
   },
   {
     "listed": false,
@@ -73,6 +73,6 @@
     "cover": "T9xHetzVIi0WzKKrPT6MF8uFz8.png",
     "coverPosition": "center top",
     "featured": false,
-    "nextSlug": "spechub"
+    "nextSlug": "specurate"
   }
 ]

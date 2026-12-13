@@ -39,6 +39,20 @@ for(const [i,project] of projects.entries()){
  const content=JSON.parse(await readFile(path.join(root,'src/content',project.slug+'.json'),'utf8'));
  await page(project.slug+'/index.html',{title:content.title,description:project.description,body:caseStudy(project,content,projects.find(p=>p.slug===project.nextSlug)||projects[(i+1)%projects.length]),base:'../',pathname:project.slug+'/',socialImage:content.socialImage});
 }
+// GitHub Pages serves static files. Keep old bookmarks and campaign links working.
+await mkdir(path.join(out, 'spechub'), {recursive:true});
+await writeFile(path.join(out, 'spechub/index.html'), `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeCurate · Nicolas Sanabria</title>
+<link rel="canonical" href="${new URL('specurate/',siteURL).href}">
+<script>
+  const section = location.hash === '#chapter-spec-board' ? '#spec-board' : location.hash;
+  location.replace('../specurate/' + location.search + section);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=../specurate/"></noscript>
+</head><body><main><a href="../specurate/">Continue to SpeCurate</a></main></body></html>`);
 await page('404.html',{title:'Page not found',description:'This page could not be found.',pathname:null,base:siteURL.href,body:`<main id="main" class="not-found wrap"><p class="eyebrow">404 / A small detour</p><h1>LET’S GET<br>YOU BACK.</h1><p>That page is no longer here. There’s plenty of work to explore.</p>${button('Back to the portfolio',siteURL.href)}</main>`});
 await page('system/index.html',{title:'Design language',description:'Typography, tokens, and components for the Nicolas Sanabria portfolio.',body:specimen(),base:'../',pathname:'system/'});
 await writeFile(path.join(out,'.nojekyll'),'');

@@ -59,7 +59,7 @@ for (const project of projects) {
 
 const all = await walk(root);
 const htmlFiles = all.filter((file) => file.endsWith('.html'));
-const expected = ['index.html', 'About/index.html', ...slugs.map((slug) => `${slug}/index.html`), '404.html', 'system/index.html'];
+const expected = ['index.html', 'spechub/index.html', 'specurate/index.html', 'About/index.html', ...slugs.map((slug) => `${slug}/index.html`), '404.html', 'system/index.html'];
 for (const route of expected) {
   if (!all.includes(path.join(root, route))) errors.push(`Missing route: ${route}`);
 }
@@ -80,6 +80,15 @@ for (const project of projects) {
 for (const file of htmlFiles) {
   const content = await readFile(file, 'utf8');
   const relative = path.relative(root, file);
+  if (relative === 'spechub/index.html') {
+    const target = new URL('specurate/', siteURL).href;
+    if (!content.includes(`<link rel="canonical" href="${target}">`) ||
+        !content.includes("location.replace('../specurate/' + location.search + section)") ||
+        !content.includes('content="0; url=../specurate/"') ||
+        !content.includes('href="../specurate/"')) errors.push('Broken SpeCurate redirect');
+    continue;
+  }
+  if (content.includes('/spechub/')) errors.push(`${relative}: stale SpeCurate route`);
   const is404 = relative === '404.html';
 
   if ((content.match(/<h1\b/g) || []).length !== 1) errors.push(`${relative}: expected one h1`);

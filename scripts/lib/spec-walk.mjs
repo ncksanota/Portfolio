@@ -73,7 +73,7 @@ export function specStudy(p, editorial, next, {blocks,desktopMockup}) {
         <div class="spec-intro"><p>${esc(p.intro)}</p><p>${esc(p.overview)}</p></div>
       </div>
       <nav class="spec-links" aria-label="Highlights">${shortcuts.map(([id,label])=>`<a href="#${id}">${label} <span aria-hidden="true">↓</span></a>`).join('')}</nav>
-      <div class="case-hero-stage case-hero-stage--wide case-hero-stage--desktop" style="--stage:${editorial.color||'#e4e5dc'};view-transition-name:project-spechub">
+      <div class="case-hero-stage case-hero-stage--wide case-hero-stage--desktop" style="--stage:${editorial.color||'#e4e5dc'};view-transition-name:project-specurate">
         ${desktopMockup(`<img src="../assets/${p.hero[0]}" alt="${esc(p.heroLabels[0])}" fetchpriority="high" decoding="async">`)}
         <span class="eyebrow">SpeCurate · Interactive prototype</span>
       </div>
