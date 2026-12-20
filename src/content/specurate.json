@@ -1,26 +1,26 @@
 {
   "title": "SpeCurate",
   "type": "Product design + design system",
-  "eyebrow": "Product design · May 2026–present",
+  "eyebrow": "Live product · May 2026–present",
   "headline": "One product, many locations.",
   "hero": [
-    "spechub-current-specifications.jpg"
+    "specurate-schedule.jpg"
   ],
   "heroLabels": [
     "SpeCurate’s Specifications workspace for New York Flagship, with the room navigator and the full product schedule."
   ],
-  "socialImage": "specurate-board.jpg",
+  "socialImage": "specurate-room.jpg",
   "fullWidthHero": true,
   "chapterNavigation": true,
   "problemLabel": "The design question",
   "problem": "I wanted designers to see what belongs in a room and how many are missing without reconciling a spreadsheet and a drawing by hand.",
-  "overview": "I was the sole product designer and built roughly 90% of the interactive prototype. I coded the design system from scratch and still maintain it.",
+  "overview": "I’m SpeCurate’s sole product designer. I built about 90% of the interactive prototype and created the design system from scratch. I maintain it in code, ship AI-assisted frontend changes to production and own the public website.",
   "role": [
-    "I worked with product and engineering to shape how SpeCurate organizes and reuses product data across workflows, from the product list to the floor plan. I built working HTML prototypes with AI assistance and shared them on GitHub. Engineering implemented the app, and I used Devin to bring specific interface details in line with our design system."
+    "I worked with product and engineering to decide which details belong to a product and which belong to each location. I built AI-assisted HTML prototypes to try that out on a floor plan. I now use AI coding agents in Conductor to implement frontend changes alongside engineering and check the results against our design system."
   ],
   "contribution": "Sole product designer",
   "duration": "May 2026–present",
-  "status": "Working prototype",
+  "status": "Live",
   "collaborators": "Product, engineering and a graphic designer for marketing guidelines",
   "sections": [
     {
@@ -28,7 +28,7 @@
       "chapterLabel": "Design system",
       "title": "One loading rule for three screens.",
       "blocks": [
-        "I built a 300 ms delay into the design system. Fast forms open without a flash of placeholders. Slower ones show the field labels while the data loads.",
+        "I wanted fast forms to open without a flash of grey placeholders. For slower forms, I kept the field labels visible so people could see where information would go.",
         {
           "type": "kitExamples",
           "views": [
@@ -46,42 +46,50 @@
             }
           ]
         },
-        "Engineering reused the same rule in Create project, Create prototype and the product details panel.",
+        "I built a 300 ms wait into the design system, then removed a second delay in the app. I made that frontend change in Create project, Create prototype and the product details panel.",
         {
-          "heading": "Keep keyboard focus visible"
-        },
-        "All three controls are selected in purple. Only the switch has keyboard focus, shown in blue. I coded one focus rule that adapts to both themes.",
-        {
-          "type": "focusSpecimen"
+          "type": "savedView",
+          "heading": "Did my changes stick?",
+          "problem": "A user signed out and lost a table layout they thought was saved. I added a dot to the bookmark whenever a saved view has unsaved edits.",
+          "implementation": "I built the indicator in the UI kit and connected “Reset to saved” in the frontend. People can restore their original layout or save the new one.",
+          "src": "specurate-saved-view.png",
+          "alt": "A dot marks unsaved changes to Conference room lighting. The menu offers Save changes to this view, Reset to saved and Save as new view.",
+          "caption": "UI kit example · Frontend merged into development"
         }
       ]
     },
     {
       "id": "submittals",
       "chapterLabel": "Collaboration",
-      "title": "Who needs to act next?",
+      "title": "One desk, three decisions.",
       "blocks": [
-        "Vendors submit documents for approval on the lobby’s furniture, fixtures and equipment (FF&E). I grouped these submittals by product for vendors and by next action for designers.",
+        "For a hotel reception desk, the designer needs sign-off on the specification, shop drawings and finish samples. I brought them into one request so the reviewer can see what’s ready and what’s missing.",
         {
-          "type": "perspectives",
-          "views": [
-            {
-              "label": "Vendor Portal",
-              "src": "lobby-documents.jpg",
-              "alt": "Lobby FF&E in the Vendor Portal. The Globe Pendant Light has a sample cut sheet and fire certificate in separate document slots.",
-              "caption": "The pendant needs a product sheet and fire certificate.",
-              "full": "specurate-portal.jpg"
-            },
-            {
-              "label": "Purchasing · Submittals",
-              "src": "lobby-awaiting.jpg",
-              "alt": "The designer’s Awaiting vendor column. The top card is Lobby FF&E, request SUB-2026-005, with six requirements.",
-              "caption": "The designer can see who owes a response.",
-              "full": "specurate-submittals.jpg"
-            }
-          ]
+          "type": "image",
+          "src": "specurate-review-request.jpg",
+          "alt": "The Reviews panel for the reception desk lists the specification, shop drawings and finish samples in one request. The reviewer and vendor have separate fields.",
+          "caption": "Boutique Hotel prototype · The vendor field appears when the designer requests documents. Prices stay private."
         },
-        "Separate prototype views. Requesting review updated only the Vendor Portal."
+        {
+          "type": "reviewStatus",
+          "src": "specurate-review-status.jpg",
+          "alt": "The reception desk request shows the specification in review, drawings uploaded and samples awaiting the vendor.",
+          "caption": "The designer can start reviewing the desk while the vendor prepares the samples.",
+          "statuses": [
+            [
+              "Specification",
+              "In review"
+            ],
+            [
+              "Shop drawings",
+              "Uploaded"
+            ],
+            [
+              "Finish samples",
+              "Awaiting vendor"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -137,59 +145,62 @@
     {
       "id": "brand",
       "chapterLabel": "Website",
-      "title": "Explain the product through one question.",
+      "title": "One chair, two audiences.",
       "blocks": [
-        "I also created SpeCurate’s identity, marketing materials and first website. My proposed redesign opens with a designer’s question about a product code.",
-        {
-          "type": "liveSite"
-        },
+        "I designed SpeCurate’s brand, marketing materials and website. I now own the live site and publish changes directly in Webflow.",
         {
           "type": "image",
-          "src": "specurate-website-v2.jpg",
-          "alt": "Proposed SpeCurate website with a question about FN-02 above four product images. The walnut slats are highlighted and the answer gives 86 square metres.",
-          "caption": "Proposed v2 · In progress. “What is ref FN-02?” points to 86 m² of walnut slats."
+          "src": "specurate-webflow.jpg",
+          "alt": "Live SpeCurate homepage with two paths for brands and design firms and an ivory lounge chair moving through Specify, Approve, Buy and Track.",
+          "caption": "The same lounge chair follows the team from specification through delivery."
+        },
+        "A brand opening new locations wants consistency. A design firm needs to know how to get a project delivered. I gave each audience its own starting point on the homepage.",
+        {
+          "type": "liveSite"
         }
       ]
     },
     {
       "id": "reflection",
       "chapterLabel": "Reflection",
-      "title": "What does a status promise?",
+      "title": "Would you sign off on this plan?",
       "blocks": [
-        "Building the prototype exposed a gap between what the system could count and what a designer needed to know. Before handing off a drawing, the question is whether every light has a place."
+        "Taking SpeCurate from prototype to production changed how I work. I traced a loading delay to two places in the code. I kept the rule in the design system I maintain and removed the duplicate wait from three screens in the app.",
+        "The floor plan leaves me with a question for the next round of testing. Would a designer sign off after placing just one of eight lights? I’d compare the current count with “7 left to place” and watch whether designers catch the gap before handoff."
       ]
     }
   ],
-  "tools": "Codex, Claude Code, Claude Design, Devin, Figma and GitHub",
+  "tools": "Conductor, Webflow, Codex, Claude Code, Devin, Figma and GitHub",
   "displayTitle": "SpeCurate",
   "responsibilities": [
     "Customer interviews and prototype testing",
-    "Product flows and working prototypes",
-    "Design system and brand identity"
+    "Product design and data architecture with engineering",
+    "Frontend implementation and design system ownership",
+    "Brand identity and Webflow website"
   ],
-  "intro": "SpeCurate helps architecture and interior design teams choose products for a building, place them on floor plans, coordinate with vendors and compare quotes.",
+  "intro": "SpeCurate helps design teams choose products, place them on floor plans and coordinate purchases with vendors.",
   "walk": [
     {
       "label": "Spec board · Product list",
       "heading": "Eight lights, one row.",
-      "text": "Conference Room A needs eight identical wall lights. On Spec board, designers enter the model and finish once. All eight tags on the floor plan point to the same product record, one tag per location."
+      "text": "Conference Room A needs eight identical wall lights. I kept the model and finish on one product record. Each tag on the drawing links back to it, so the designer enters those details once."
     },
     {
       "label": "Linked specifications",
-      "heading": "From the plan to the product.",
-      "text": "Choosing “View item specs” from a tag opens a panel on the right. The matching LGT-001 code lets designers check the wall light without leaving the plan."
+      "heading": "Two codes, one light.",
+      "text": "Some firms use a separate code on drawings. I let designers keep both. Opening tag T01-XX-001 reveals the wall light’s details on the right, including its product reference, LGT-001."
     },
     {
       "label": "Placement count",
-      "heading": "Is the room complete?",
-      "text": "One tag triggers “Every item is on the plan.” That counts product types. I put the number of placements beside the light.",
-      "reveal": "1 of 8 placed. Seven are missing.",
-      "result": "8 of 8 placed. The room matches the list.",
-      "validation": "I’d test “7 left to place” beside 1 / 8. Would designers spot the gap before handoff?"
+      "heading": "Find a light without placing another.",
+      "text": "Full labels covered the drawing, so I used dots. Selecting a light reveals its tags. Designers choose “Start tagging” when they’re ready to place more.",
+      "reveal": "One light placed. Seven still to go.",
+      "result": "Eight dots. Every light has a location.",
+      "validation": "“Every item is on the plan” appears after the first light. It counts product types, even when locations are missing."
     }
   ],
   "heroPresentation": "desktop",
-  "research": "I interviewed designers, firm owners and purchasing teams about proposals and quotes. Firms took the same steps in different orders. I wanted teams with a spreadsheet to start there and keep their own product codes.",
+  "research": "Designers, firm owners and purchasing teams described the same steps in different orders. Some firms already had a spreadsheet of products. I wanted them to bring those rows into SpeCurate and keep their own codes.",
   "importExample": {
     "type": "specEntry",
     "label": "Try the spreadsheet import",

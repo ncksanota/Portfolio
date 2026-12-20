@@ -205,9 +205,9 @@ document.querySelectorAll('.walk').forEach(walk => {
     if (index!==1 && !pausedByReader && clip.readyState) clip.currentTime = 0;
     const key = frames[index].dataset.frame;
     sticky.querySelector('[data-plan]').hidden = index!==1;
-    full.textContent = index===1 ? 'Sheet ↗' : 'Full screen ↗';
+    full.textContent = index===1 ? 'Product details ↗' : 'Full screen ↗';
     full.setAttribute('href','../assets/board-tour/screen-'+key+'.webp');
-    sticky.querySelector('[data-detail]').textContent = ['All items','LGT-001','Spec board','Spec board'][index];
+    sticky.querySelector('[data-detail]').textContent = ['All items','T01-XX-001','Spec board','Spec board'][index];
   }
   function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}
   walk.dataset.ready='true';

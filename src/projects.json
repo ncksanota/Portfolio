@@ -3,8 +3,8 @@
     "slug": "specurate",
     "title": "SpeCurate",
     "type": "Product design + design system",
-    "description": "See how eight wall lights share one specification in SpeCurate’s Spec board prototype. Compare the Vendor Portal with the designer’s Submittals board and see how I shared working prototypes with engineering.",
-    "cover": "spechub-current-spec-board.jpg",
+    "description": "How I designed SpeCurate, built its design system and shipped frontend changes. Follow one product from a specification to eight locations on a floor plan.",
+    "cover": "specurate-room.jpg",
     "coverPosition": "center top",
     "featured": true,
     "relatedSlugs": [

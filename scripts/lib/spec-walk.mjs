@@ -6,14 +6,15 @@ function capture(frame, fallback = false) {
   let content;
   if (frame==='selected') {
     content = `<div class="walk-window"><div class="walk-list">
-      <img width="3308" height="2068" alt="All items with Wall Sconce selected, reference LGT-001." src="${base}screen-selected.webp">
+      <img width="2720" height="1700" alt="All items with Wall Sconce in Conference Room A, reference LGT-001." src="${base}screen-selected.webp">
     </div></div>
-    <img class="walk-row-detail" width="926" height="142" alt="Selected row, Wall Sconce LGT-001." src="${base}list-row.webp">
+    <img class="walk-row-detail" width="1040" height="216" alt="Wall Sconce has floor plan tag T01-XX-001 and reference LGT-001." src="${base}list-row.webp">
     <p class="walk-required">Conference Room A <span aria-hidden="true">·</span> <strong>8 required</strong></p>`;
   } else if (frame==='sheet') {
-    content = `<video class="tag-film" width="1280" height="800" muted loop playsinline preload="none"
+    content = `<video class="tag-film" width="1360" height="850" muted loop playsinline preload="none"
       poster="${base}tag-to-spec.jpg" src="${base}tag-to-spec.mp4"
-      aria-describedby="linked-product" aria-label="Prototype recording. The LGT-001 tag menu opens Wall Sconce details with the same reference on the right." ${fallback ? 'controls' : 'id="tag-film"'}></video>
+      aria-describedby="linked-product" aria-label="Prototype recording. The T01-XX-001 tag opens Wall Sconce details on the right. The reference is LGT-001." ${fallback ? 'controls' : 'id="tag-film"'}></video>
+      <img class="walk-reference" width="760" height="150" src="${base}sheet-header.webp" alt="Wall Sconce · Floor plan T01-XX-001 · Reference LGT-001">
       <div class="tag-controls">${fallback ? '' : `
         <button type="button" data-toggle aria-controls="tag-film">Play</button>
         <button type="button" data-replay aria-controls="tag-film">Replay</button>`}
@@ -21,10 +22,10 @@ function capture(frame, fallback = false) {
       </div>`;
   } else {
     content = `<div class="walk-window walk-board">
-      <img width="2720" height="1700" alt="Spec board for Conference Room A. The panel says Every item is on the plan, with ${frame} of 8 locations tagged LGT-001." src="${base}screen-${frame}.webp">
+      <img width="2720" height="1700" alt="Spec board for Conference Room A. The panel says Every item is on the plan, with ${frame} of 8 locations for the wall light." src="${base}screen-${frame}.webp">
     </div>
-    <img width="1050" height="850" class="walk-plan" alt="Conference Room A with ${frame} of 8 positions tagged LGT-001." src="${base}plan-${frame}.webp">
-    <img width="616" height="160" class="walk-item" alt="Wall Sconce, Lighting, ${frame} / 8" src="${base}item-${frame}.webp">`;
+    <img width="1050" height="850" class="walk-plan" alt="Conference Room A with ${frame} of 8 positions for the wall light." src="${base}plan-${frame}.webp">
+    <p class="walk-required">Wall lights <span>·</span> <strong>${frame} of 8 placed</strong></p>`;
   }
   return `<div class="walk-frame" data-frame="${frame}">${content}</div>`;
 }
@@ -51,7 +52,7 @@ function specWalk(story) {
      </div>
      <noscript><div class="walk-static">${capture(8)}</div></noscript>
      <p class="walk-test">${esc(step.validation)}</p>
-     <a class="walk-film" href="../assets/specurate-board.mp4" target="_blank" rel="noopener">Watch all eight placements ↗</a>`:''}
+`:''}
     </div></article>`).join('')}
    </div>
   </section><span id="walk-end" tabindex="-1"></span>`;
@@ -63,7 +64,7 @@ export function specStudy(p, editorial, next, {blocks,desktopMockup}) {
     <div class="chapter-heading"><p class="eyebrow">${String(i+2).padStart(2,'0')} / ${esc(section.chapterLabel)}</p>
       <h2>${esc(section.title)}</h2>
     </div>
-    <div id="${section.id}" class="section-body prose">${section.blocks.map(block=>block.type==="focusSpecimen"?focusSpecimen():block.type==="quoteSummary"?quoteSummary(block.offers):blocks([block])).join("")}</div>
+    <div id="${section.id}" class="section-body prose">${section.blocks.map(block=>block.type==="quoteSummary"?quoteSummary(block.offers):blocks([block])).join("")}</div>
   </section>`;
   return `${nav('../')}<main class="spec-study" id="main">
     <div class="case-hero wrap">
@@ -81,7 +82,7 @@ export function specStudy(p, editorial, next, {blocks,desktopMockup}) {
       <div class="spec-method" id="research">
         <div><p class="eyebrow">What I heard</p><p>${esc(p.research)}</p>
           ${blocks([p.importExample])}</div>
-        <div><p class="eyebrow">From prototype to implementation</p><p>${esc(p.role[0])}</p></div>
+        <div><p class="eyebrow">From data model to frontend</p><p>${esc(p.role[0])}</p></div>
       </div>
       ${specWalk(p.walk)}
     </div>
@@ -98,20 +99,6 @@ export function specStudy(p, editorial, next, {blocks,desktopMockup}) {
     </div>
     <script defer src="../spec-examples.js"></script>
   </main>${footer('../')}`;
-}
-
-// Both examples show the same keyboard state in the UI kit.
-function focusSpecimen() {
-  const themes = [['light','Light','#0064BD'],['dark','Dark','#5AA9F0']];
-  return `<figure class="focus-specimen">
-    <div class="focus-themes">
-      ${themes.map(([theme,label,value])=>`<div class="focus-theme focus-${theme}">
-        <div class="focus-meta"><strong>${label} theme</strong><code style="--sample:${value}">${value}</code></div>
-        <img width="990" height="258" loading="lazy" src="../assets/kit-focus/${theme}-switch.png" alt="${label} theme. Checkbox, radio and switch selected. Only the switch has a blue keyboard focus ring.">
-      </div>`).join('')}
-    </div>
-    <figcaption><span>UI kit captures · Focus color</span><code>--sh-color-focus</code></figcaption>
-  </figure>`;
 }
 
 // Transcribe the three offers on narrow screens. Keep the source table intact below.

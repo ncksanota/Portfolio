@@ -9,9 +9,11 @@ const richImage = image => {
 };
 const blocks = values => (values||[]).map(b=>{
  if(typeof b==='string')return `<p>${esc(b)}</p>`;
- if(b.heading)return `<h3>${esc(b.heading)}</h3>`;
+ if(b.heading && !b.type)return `<h3>${esc(b.heading)}</h3>`;
  if(b.list)return `<ul>${b.list.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`;
- if(b.type==='liveSite')return '<a class="text-link" href="https://www.specurate.com/" target="_blank" rel="noopener noreferrer">Visit the live SpeCurate website (v1) ↗</a>';
+ if(b.type==='savedView')return `<div class="saved-view-example"><div><h3>${esc(b.heading)}</h3><p>${esc(b.problem)}</p><p>${esc(b.implementation)}</p></div>${richImage(b)}</div>`;
+ if(b.type==='reviewStatus')return `<figure class="review-outcome"><figcaption>${esc(b.caption)}</figcaption><dl>${b.statuses.map(([item,status])=>`<div><dt>${esc(item)}</dt><dd>${esc(status)}</dd></div>`).join('')}</dl><a class="text-link" href="../assets/${esc(b.src)}" target="_blank" rel="noopener">View the full review record ↗</a></figure>`;
+ if(b.type==='liveSite')return '<a class="text-link" href="https://www.specurate.com/" target="_blank" rel="noopener noreferrer">Visit SpeCurate ↗</a>';
  if(b.type==='specEntry')return `<details class="spec-import"><summary>${esc(b.label)}</summary><p>${esc(b.copy)}</p><spec-entry><p>Enable JavaScript to try the three-column import.</p></spec-entry></details>`;
  if(b.type==='perspectives'||b.type==='kitExamples')return `<div class="comparison ${b.type==='kitExamples'?'kit-examples':'spec-perspectives'}" role="group" aria-label="${b.type==='kitExamples'?'UI kit examples of loading forms and cards':'Separate prototype views of submittals'}" >${b.views.map(view=>`<div><p class="eyebrow">${esc(view.label)}</p>${richImage(view)}</div>`).join('')}</div>`;
  if(b.type==='recording')return `<figure class="case-media spec-recording">
